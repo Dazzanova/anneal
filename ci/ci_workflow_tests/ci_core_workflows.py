@@ -45,11 +45,21 @@ class CiCoreWorkflowCases:
         ):
             self.assertEqual(wf.get("permissions"), {})
             job = wf["jobs"]["ci-core"]
+            self.assertEqual(job.get("if"), "github.repository == 'google/anneal'")
             self.assertEqual(job["with"]["config_path"], "ci/checks.toml")
             uses_wf, sep, uses_sha = job["uses"].partition("@")
             self.assertEqual(sep, "@")
             self.assertEqual(uses_wf, expected_workflow)
             self.assertIn(uses_sha, trusted_shas)
+
+        for wf, job_name in (
+            (self.shadow_pr_wf, "ci-pr"),
+            (self.shadow_trusted_wf, "ci-trusted"),
+        ):
+            self.assertEqual(
+                wf["jobs"][job_name].get("if"),
+                "github.repository == 'google/anneal'",
+            )
 
         self.assertEqual(
             self.pr_wf["jobs"]["ci-core"]["with"].get("shadow_mode", "false"),
