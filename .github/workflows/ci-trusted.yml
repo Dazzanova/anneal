@@ -22,6 +22,7 @@ concurrency:
 jobs:
   ci-trusted:
     name: anneal-ci
+    if: github.repository == 'google/anneal'
     permissions:
       contents: read # Fetch merge_group/main commits and evaluate GraphQL approvals
       id-token: write # Mint Fulcio OIDC certificates inside checkout-free publisher jobs

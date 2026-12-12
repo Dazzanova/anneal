@@ -59,6 +59,12 @@ class CiWorkflowManifestGuardTests(
         cls.trusted_wf = load_workflow_yaml(
             (REPO_ROOT / ".github/workflows/ci-core-trusted.yml").read_text()
         )
+        cls.shadow_pr_wf = load_workflow_yaml(
+            (REPO_ROOT / ".github/workflows/ci-pr.yml").read_text()
+        )
+        cls.shadow_trusted_wf = load_workflow_yaml(
+            (REPO_ROOT / ".github/workflows/ci-trusted.yml").read_text()
+        )
         cls.codeowners = (REPO_ROOT / ".github/CODEOWNERS").read_text()
 
 

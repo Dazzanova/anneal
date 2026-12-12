@@ -21,6 +21,7 @@ concurrency:
 jobs:
   ci-pr:
     name: anneal-ci
+    if: github.repository == 'google/anneal'
     permissions:
       contents: read # Fetch PR commits and manifests inside bare git planner
       packages: read # Pull verified OCI environments, blobs, and receipts from GHCR
